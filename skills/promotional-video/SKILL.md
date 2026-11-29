@@ -167,7 +167,7 @@ center cropをdefault adaptationにしない。
 
 product / serviceそのものを見せられる場合、抽象introを長くしない。
 
-「何の映像か」が分かる前にdecorative motionを積み重ねない。
+「何の映像か」が分かる前にdecorative motionを積み重ねない。walkthroughは取得できた画面・操作・結果を対応付け、mockupと実動作を区別する。crop・transitionで成功を偽らない。capture/export/playbackの可否を確認し、取得不能な実画面や未検証のrenderを完成扱いしない。renderer固有手順は使用するtoolの契約に従う。
 
 ### Brand early, but not as interruption
 
