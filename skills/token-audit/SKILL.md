@@ -51,10 +51,6 @@ License: MIT
 - `#ef4444` が error と destructive action の両方に使われる → semantic split を検討
 - `16px` が page gutter / card padding / icon size に現れる → 同値でも semantic token を共有するとは限らない
 
-## Source extraction and uncertainty
-
-既存sourceから体系を抽出する場合は、宣言値・参照関係・適用箇所を追い、直接観測できた事実とroleの推定を分離する。theme overrides、alias、component variant、runtime-derived value、外部依存を確認する。共通の数値を根拠に意味を統合しない。sourceのみ確認できる場合は抽出結果を暫定とし、computed styleやrendered artifactの確認を行った範囲と区別する。外部交換形式への出力は既存token homeを変更する理由にならない。
-
 ## 3. Classify candidate tokens
 
 ### Primitive
@@ -188,7 +184,7 @@ migration 前後で screenshot を比較できるなら比較する。
 
 必要なら以下だけ簡潔に報告する。
 
-- detected token architecture
+- detected token architecture（source抽出時は各項目を confirmed / inferred / unknown に分類し、file:line・selector・mode等の根拠と確認範囲を添える。宣言・alias・適用値・role推定を混同しない。computed style未確認はunknown。数値一致だけでsemantic roleを統合しない）
 - major drift / semantic conflicts
 - tokens added / renamed / removed
 - intentional hardcoded exceptions
