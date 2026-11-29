@@ -152,10 +152,6 @@ center cropをdefault adaptationにしない。
 
 ## Decision rules
 
-### Product walkthrough evidence
-
-UIのwalkthroughでは、伝える操作と結果に必要な実画面・画面録画・状態を対応付ける。演出上のzoomやcrop、captionはその操作や結果を理解するために使い、操作の因果・状態変化・読める時間を失わせない。画面間のtransitionで実在しない機能成功を作らない。design mockupと実動作の証拠を区別する。rendererに渡すassetのrevision・状態・必要な範囲を揃え、最終exportの代表frameと実速度playbackで確認する。Stitch/Remotion等は任意の制作adapterであり必須ではない。
-
 ### One dominant promise
 
 短尺では複数featureを同格で詰め込まない。
@@ -171,7 +167,7 @@ UIのwalkthroughでは、伝える操作と結果に必要な実画面・画面�
 
 product / serviceそのものを見せられる場合、抽象introを長くしない。
 
-「何の映像か」が分かる前にdecorative motionを積み重ねない。
+「何の映像か」が分かる前にdecorative motionを積み重ねない。walkthroughは取得できた画面・操作・結果を対応付け、mockupと実動作を区別する。crop・transitionで成功を偽らない。capture/export/playbackの可否を確認し、取得不能な実画面や未検証のrenderを完成扱いしない。renderer固有手順は使用するtoolの契約に従う。
 
 ### Brand early, but not as interruption
 
