@@ -1,0 +1,46 @@
+name: skill-source-check
+on:
+  pull_request:
+    paths:
+      - 'skills/**'
+      - 'docs/**'
+      - 'scripts/validate-release.mts'
+      - '.github/workflows/skill-source-check.yml'
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22.18.0'
+      - name: Validate skill structure and local links
+        run: node scripts/validate-release.mts
+      - name: Check changed skill context growth
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' skill; do
+            [ -f "$skill" ] || continue
+            if ! git cat-file -e "$BASE_SHA:$skill" 2>/dev/null; then
+              printf 'New skill (review separately): %s (%s bytes)\n' "$skill" "$(wc -c < "$skill")"
+              continue
+            fi
+            old=$(git show "$BASE_SHA:$skill" | wc -c)
+            new=$(wc -c < "$skill")
+            allowance=$((old / 10))
+            if (( allowance < 512 )); then allowance=512; fi
+            printf '%s: %s -> %s bytes (allowed growth %s)\n' "$skill" "$old" "$new" "$allowance"
+            if (( new - old > allowance )); then
+              echo "::error file=$skill::Skill body growth exceeds review budget; remove duplication or use narrowly activated guidance."
+              exit 1
+            fi
+          done < <(git diff --name-only -z "$BASE_SHA" HEAD -- 'skills/*/SKILL.md')
