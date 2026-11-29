@@ -82,3 +82,11 @@ finding は **location → observable rule / contract → impact → owning laye
 ## Trial / research
 
 手法と適用範囲の比較は [Research: design-system enforcement](./references/research.md) を参照する。採用前後の実プロジェクトで、契約逸脱の再発率、誤検出、必要な例外、変更時間、表現の損失を比較する。現段階は **trial-pending** であり、適合性の改善を一般化しない。
+
+## デザイン体系の交換形式
+
+[DESIGN.md](https://github.com/google-labs-code/design.md) は、視覚的な制約を機械可読なtokenと説明文で交換する形式の候補である。既存のDESIGN-BRIEF.md（目的・表現意図）やtoken/component source（実装契約）を自動で置き換えない。既存の正本がある場合は、そこから交換形式を生成するか、明示的な移行判断で正本を一つにする。双方向編集を無条件に許さない。
+
+形式変換を採用する場合、使用する仕様・CLIの版を固定し、semantic alias、theme/state、単位、component contractの保存範囲を確認する。未表現の値・参照切れ・lossy conversionを記録し、差分・再生成・必要なrender確認を組み合わせる。lint passやexport成功だけで見た目の一致を主張しない。小規模変更では交換文書や追加ツールを必須にしない。
+
+Stitch等の外部サービスへ素材やソースを渡す工程は、明示的にそのサービスを使うprojectに限定する。観察・抽出・実装・検証の判断は本Skillと既存domain Skillが担当し、vendor固有操作はadapterとして分離する。
