@@ -53,4 +53,4 @@ The downstream text is independently written for this repository's reference-dri
 
 Upstream license: MIT.
 
-Other projects listed in `docs/external-skills.md` are references only and are not vendored into this repository.
+Other projects listed in `docs/third_party_skills.md` are references only and are not vendored into this repository.

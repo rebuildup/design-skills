@@ -3,7 +3,7 @@ import { el, svg } from './dom.js';
 const W = 720, H = 170, PAD = { l: 38, r: 10, t: 10, b: 22 };
 
 // Builds one SVG chart. series: [{key,label,cls}], kind: 'line' | 'bars'
-function chart({ title, hours, series, kind, unit, selected, onPick, stacked }) {
+function chart({ title, hours, series, kind, unit: _unit, selected, onPick, stacked }) {
   const n = hours.length;
   const x = (i) => PAD.l + ((W - PAD.l - PAD.r) * (kind === 'bars' ? i + 0.5 : i)) / (kind === 'bars' ? n : n - 1);
   const max = Math.max(...hours.flatMap((h) => series.map((s) => h[s.key]))) * 1.1 || 1;

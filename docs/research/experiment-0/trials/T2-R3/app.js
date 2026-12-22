@@ -23,7 +23,7 @@ const el = (tag, attrs = {}, ...kids) => {
     else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
     else n.setAttribute(k, v);
   }
-  n.append(...kids.filter((k) => k != null));
+  n.append(...kids.filter((k) => k !== null && k !== undefined));
   return n;
 };
 const badge = (status, text) => el("span", { class: `badge s-${status}` }, text ?? status.replace("_", " "));
@@ -44,7 +44,7 @@ async function init() {
   state.service = (d.services.find((s) => s.status === "degraded") || d.services[0]).name;
   state.hour = d.hourlyMetrics.length - 1;
   state.deploy = sortedDeploys()[0].id;
-  $("meta").textContent = `${d.environment} · ${d.windowHours}h window · generated ${fmtTime(d.generatedAt)}`;
+  $("meta").textContent = `${d.env} · ${d.windowHours}h window · generated ${fmtTime(d.generatedAt)}`;
   renderAll();
 }
 
@@ -106,7 +106,7 @@ function renderChart() {
   const add = (tag, attrs, text) => {
     const n = document.createElementNS(ns, tag);
     for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
-    if (text != null) n.textContent = text;
+    if (text !== null && text !== undefined) n.textContent = text;
     svg.append(n); return n;
   };
   const spikeIdx = rows.findIndex((r) => r.hour === SPIKE_START);

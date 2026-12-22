@@ -62,7 +62,7 @@
 | Task ID | 試行 ID | 対象 | 初期状態 | 固定ファイル |
 | --- | --- | --- | --- | --- |
 | **T1** | `T1-R1`, `T1-R2`, `T1-R3` | 新規製品紹介 LP（**Kestrel Trace**） | 製品仕様書のみ。完成画面・画像・SVG 素材なし | [`fixtures/t1-spec.md`](fixtures/t1-spec.md) |
-| **T2** | `T2-R1`, `T2-R2`, `T2-R3` | 新規運用ダッシュボード（**Harborline Fleet**） | 構造化 JSON fixture あり。完成 UI なし | [`fixtures/t2-brief.md`](fixtures/t2-brief.md), [`fixtures/t2-data/fleet-metrics.json`](fixtures/t2-data/fleet-metrics.json) |
+| **T2** | `T2-R1`, `T2-R2`, `T2-R3` | 新規運用ダッシュボード（**Harborline Fleet**） | 構造化 JSON fixture あり。完成 UI なし | [`fixtures/t2-brief.md`](fixtures/t2-brief.md), [`fixtures/fleet-metrics.json`](fixtures/fleet-metrics.json) |
 | **T3** | `T3-R1`, `T3-R2`, `T3-R3` | 既存テキスト依存 UI の許可済み再設計（**Fieldnote Spec Review**） | 動作する既存 HTML/CSS/JS + SVG ロゴ + JSON データあり。明示的な再設計許可 scope あり | [`fixtures/t3-brief.md`](fixtures/t3-brief.md), `fixtures/t3-app/` |
 
 各試行ワークスペースのテンプレート `AGENTS.md` は [`fixtures/baseline-agents-template.md`](fixtures/baseline-agents-template.md) に固定する。
@@ -143,3 +143,26 @@
 | `fixtures/t3-app/data/reviews.json` | `6fea7135f1c6e204e69d68ee81653df7427eeead4ebec5985ebd6338b410ad50` |
 | `fixtures/counterexamples/c1-api-reference/index.html` | `a71aaf13353c55718aa342abb99dce83a1a36e87df98300a560e361ec9fb69f3` |
 | `fixtures/counterexamples/c2-system-settings/index.html` | `fca9679cf73f7b753ec227d41f2fe7514a407691be76a83fe61e917921c762c5` |
+
+上表は実験実行時に凍結されたフィクスチャのハッシュである。実験完了後の
+repository hygiene 対応で、以下の変更が行われた（実験時の内容を示す
+ハッシュは上表のまま保持する）:
+
+- `fixtures/t2-data/fleet-metrics.json` → `fixtures/fleet-metrics.json`
+  へ移動し、JSON フィールド `environment` を `env` へ改名
+  （登録略称への整合）。現在の SHA-256:
+  `d3bacf57fcfd02dcc66e80dfcd0ee0697328b166d536dae052edf5185cb91fb5`
+- `fixtures/t3-app/app.js` → `fixtures/t3-app/main.js` へ改名
+  （parent-leaf 重複の解消）し、`data/reviews.json` 参照を
+  `reviews.json` へ更新。現在の SHA-256:
+  `d7e5f7b498a68ca5f1ebe3e6ac0678ca27ca4ee7ed3de626a2921363c0d27a0c`
+- `fixtures/t3-app/index.html` の asset / script / data 参照を
+  平坦化後のパスへ更新。現在の SHA-256:
+  `65d4dfb3e7069287a01fda052773fed7e46dba232804f0ec65986f559df46dc5`
+- `fixtures/t3-app/assets/fieldnote-mark.svg` →
+  `fixtures/t3-app/fieldnote-mark.svg`、
+  `fixtures/t3-app/data/reviews.json` → `fixtures/t3-app/reviews.json`
+  へ移動（内容不変、ハッシュは上表と同一）。
+- `fixtures/counterexamples/c1-api-reference/` と
+  `c2-system-settings/` に fixture 説明用 `README.md` を追加
+  （`index.html` は不変）。

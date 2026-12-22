@@ -21,11 +21,11 @@
 
 ## 2. 独立 GPT-6 cold visual review 抜粋
 
-- **`T3-R2-supplement`** ([reviews/T3-R2-supplement.json](reviews/T3-R2-supplement.json)):
+- **`T3-R2-supplement`** ([reviews/fieldnote/T3_R2_supplement.json](reviews/fieldnote/T3_R2_supplement.json)):
   - **Verdict**: `approve`（`major_defects: []`）
   - **Minor issues**: (1) 390px モバイルのヘッダー時刻が日付途中で改行、(2) 1440px で `Approved` フィルタボタンが 2 行目へ折り返し。
   - **Note**: モバイルは top 領域のみ撮影のため、詳細パネルのモバイル下部レイアウトは未検証。
-- **`T3-R3-supplement`** ([reviews/T3-R3-supplement.json](reviews/T3-R3-supplement.json)):
+- **`T3-R3-supplement`** ([reviews/fieldnote/T3_R3_supplement.json](reviews/fieldnote/T3_R3_supplement.json)):
   - **Verdict**: `approve`（`major_defects: []`）
   - **Minor issues**: (1) 390px ヘッダー時刻が年の後ろで折り返し、(2) 390px レビューステータス凡例の 3 項目目が単独行に折り返し。
   - **Note**: モバイルは top 領域のみ撮影。
@@ -44,11 +44,11 @@
 ## 4. 記録アーティファクト
 
 - レンダリング画像・DOM メトリクス:
-  - [renders/T3-R2-supplement/desktop-full.png](renders/T3-R2-supplement/desktop-full.png) / [metrics.json](renders/T3-R2-supplement/metrics.json)
-  - [renders/T3-R3-supplement/desktop-full.png](renders/T3-R3-supplement/desktop-full.png) / [metrics.json](renders/T3-R3-supplement/metrics.json)
+  - [renders/T3-R2-supplement/desktop-full.webp](renders/T3-R2-supplement/desktop-full.webp) / [metrics.json](renders/T3-R2-supplement/metrics.json)
+  - [renders/T3-R3-supplement/desktop-full.webp](renders/T3-R3-supplement/desktop-full.webp) / [metrics.json](renders/T3-R3-supplement/metrics.json)
 - 独立レビュー JSON:
-  - [reviews/T3-R2-supplement.json](reviews/T3-R2-supplement.json)
-  - [reviews/T3-R3-supplement.json](reviews/T3-R3-supplement.json)
+  - [reviews/fieldnote/T3_R2_supplement.json](reviews/fieldnote/T3_R2_supplement.json)
+  - [reviews/fieldnote/T3_R3_supplement.json](reviews/fieldnote/T3_R3_supplement.json)
 - 成果物ソース:
   - `trials/T3-R2-supplement/`（`index.html`, `styles.css`, `app.js`）
   - `trials/T3-R3-supplement/`（`index.html`, `styles.css`, `app.js`）

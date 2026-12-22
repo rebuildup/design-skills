@@ -42,7 +42,7 @@ Issue: rebuildup/design-skills#191。my-web-2026 Epic rebuildup/my-web-2026#1128
 
 ### roadmap.md の更新
 
-**最小限**。roadmap.md は v0.5.0 release の記録であり、post-release の skill 追加をそこに混ぜると release scope を曖昧にする。manifest（`docs/release-status-v0.5.0.json`）への登録は validator が必須とするため実施したが、roadmap.md 自体は変更しない。
+**最小限**。roadmap.md は v0.5.0 release の記録であり、post-release の skill 追加をそこに混ぜると release scope を曖昧にする。manifest（`docs/release_status_v0.5.0.json`）への登録は validator が必須とするため実施したが、roadmap.md 自体は変更しない。
 
 ## 残課題
 

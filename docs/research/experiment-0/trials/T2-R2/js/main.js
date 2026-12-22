@@ -13,7 +13,7 @@ async function boot() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     document.getElementById('meta').textContent =
-      `${data.environment} · generated ${data.generatedAt} · window ${data.windowHours}h`;
+      `${data.env} · generated ${data.generatedAt} · window ${data.windowHours}h`;
 
     // Selecting a service anywhere (triage cards, grid) syncs the service detail and deploy filter.
     const services = renderServices(document.getElementById('services-body'), data, {

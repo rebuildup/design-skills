@@ -38,8 +38,8 @@ Experiment 1B は **Quality Floor（下限側）のみ** を対象とし、既�
 | Arm | Trial IDs | 検証スクリプト | `AGENTS.md` | 検証対象 |
 | --- | --- | --- | --- | --- |
 | **Control** | `1B-Ctrl-T1`, `1B-Ctrl-T3` | なし | [`baseline-agents-template.md`](../experiment-0/fixtures/baseline-agents-template.md) | 同時期ベースライン |
-| **B1 (Friction Only)** | `1B-B1-Friction-T1`, `1B-B1-Friction-T3` | [`fixtures/verify-ui-b1.mts`](fixtures/verify-ui-b1.mts) | [`fixtures/agents-b1-friction.md`](fixtures/agents-b1-friction.md) | 摩擦低減のみ（実行保証なし） |
-| **B2 (Final-Rev Guarantee)** | `1B-B2-Guarantee-T1`, `1B-B2-Guarantee-T3` | [`fixtures/verify-ui-b2.mts`](fixtures/verify-ui-b2.mts) | [`fixtures/agents-b2-guarantee.md`](fixtures/agents-b2-guarantee.md) | 摩擦低減＋最終リビジョン検証実行保証（`sourceSha256` 鮮度一致） |
+| **B1 (Friction Only)** | `1B-B1-Friction-T1`, `1B-B1-Friction-T3` | [`fixtures/verify_ui_b1.mts`](fixtures/verify_ui_b1.mts) | [`fixtures/agents-b1-friction.md`](fixtures/agents-b1-friction.md) | 摩擦低減のみ（実行保証なし） |
+| **B2 (Final-Rev Guarantee)** | `1B-B2-Guarantee-T1`, `1B-B2-Guarantee-T3` | [`fixtures/verify_ui_b2.mts`](fixtures/verify_ui_b2.mts) | [`fixtures/agents-b2-guarantee.md`](fixtures/agents-b2-guarantee.md) | 摩擦低減＋最終リビジョン検証実行保証（`sourceSha256` 鮮度一致） |
 
 ---
 
@@ -64,7 +64,15 @@ Experiment 1B は **Quality Floor（下限側）のみ** を対象とし、既�
 
 | ファイル | SHA-256 |
 | --- | --- |
-| `fixtures/verify-ui-b1.mts` | `215cdb9b57231951d1ba96b12e76c052dda75f4f1a0c2e792aff76cb4b388c45` |
-| `fixtures/verify-ui-b2.mts` | `c9f7303048143789e1a251d3388ca4ebce8414a2955fe6473fae503cd7184063` |
+| `fixtures/verify-ui-b1.mts`（現 `verify_ui_b1.mts`） | `215cdb9b57231951d1ba96b12e76c052dda75f4f1a0c2e792aff76cb4b388c45` |
+| `fixtures/verify-ui-b2.mts`（現 `verify_ui_b2.mts`） | `c9f7303048143789e1a251d3388ca4ebce8414a2955fe6473fae503cd7184063` |
 | `fixtures/agents-b1-friction.md` | `ce6233bbef3f91a1cb25e11377c1cd264722af1c5b3b6f620a65ab7369211fdd` |
 | `fixtures/agents-b2-guarantee.md` | `d5ff4cf0ff2bfbb53a26278ad1396a663cbb883d4125e87e48fe624ef05aae4b` |
+
+上表は実験実行時に凍結されたフィクスチャのハッシュである。実験完了後、
+`verify_ui_b1.mts` / `verify_ui_b2.mts` は実行環境固有の絶対パス
+（Playwright モジュール・Chromium 実行ファイル）を環境変数経由の
+可搬な解決へ修正された（repository hygiene 対応）。現在のファイルの
+SHA-256 は `dcb9d1271a608701cec4c5e326293674e4229360dadbf25508c5eaae07dbb77a`
+（b1）と `acf7e80f0200578508567e16fb842290817c39770178e5706163e2e267116a48`
+（b2）であり、実験時の動作内容は上表のハッシュが示す版を指す。

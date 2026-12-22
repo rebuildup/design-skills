@@ -5,12 +5,12 @@ const SVG = 'http://www.w3.org/2000/svg';
 function h(tag, attrs = {}, ...kids) {
   const el = tag.startsWith('svg:') ? document.createElementNS(SVG, tag.slice(4)) : document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
-    if (v == null || v === false) continue;
+    if (v === null || v === undefined || v === false) continue;
     if (k === 'class') el.setAttribute('class', v);
     else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
     else el.setAttribute(k, v === true ? '' : v);
   }
-  for (const kid of kids.flat()) if (kid != null) el.append(kid.nodeType ? kid : String(kid));
+  for (const kid of kids.flat()) if (kid !== null && kid !== undefined) el.append(kid.nodeType ? kid : String(kid));
   return el;
 }
 const badge = (text, cls) => h('span', { class: `badge ${cls}` }, text.replace('_', ' '));
@@ -39,7 +39,7 @@ async function init() {
   state.service = (d.services.find((s) => s.status === 'degraded') || d.services[0]).name;
   state.deploy = null;
   $('state').hidden = true;
-  $('meta').textContent = `${d.environment} · last ${d.windowHours}h · generated ${fmtTime(d.generatedAt)}`;
+  $('meta').textContent = `${d.env} · last ${d.windowHours}h · generated ${fmtTime(d.generatedAt)}`;
   ['triage', 'kpis', 'trend', 'split', 'deploys'].forEach((id) => ($(id).hidden = false));
   render();
 }

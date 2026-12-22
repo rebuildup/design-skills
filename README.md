@@ -80,11 +80,9 @@ npm 環境では `bunx` を `npx` に置き換えてください。
 ├─ docs/
 │  ├─ design-principles.md
 │  ├─ artifact-skills.md
-│  ├─ external-skills.md
+│  ├─ third_party_skills.md
+│  ├─ minimal-skill.md
 │  └─ roadmap.md
-├─ templates/
-│  └─ minimal-skill/
-│     └─ SKILL.md
 └─ skills/
    ├─ <skill-name>/
    │  ├─ SKILL.md
@@ -266,7 +264,7 @@ research Issue / candidate topic を、実際に使える Design Skill へ落と
 
 綿密な調査が済んでおり、agent が見るべき観点と reference URL が整理されているなら、`skills/<name>/SKILL.md` 1枚だけでも正式な Skill として成立させます。
 
-最小雛形は [`templates/minimal-skill/SKILL.md`](./templates/minimal-skill/SKILL.md)、追加ルールは [`CONTRIBUTING.md`](./CONTRIBUTING.md) を参照してください。
+最小雛形は [`docs/minimal-skill.md`](./docs/minimal-skill.md)、追加ルールは [`CONTRIBUTING.md`](./CONTRIBUTING.md) を参照してください。
 
 ## Creating a new Skill
 
@@ -309,7 +307,7 @@ PDF / PPTX / SVG / MP4 / Remotion / After Effects 等は原則として design d
 
 ## External skill research
 
-他の design-agent skills から借りるべきアプローチと、直接取り込まない理由を [`docs/external-skills.md`](./docs/external-skills.md) に整理しています。
+他の design-agent skills から借りるべきアプローチと、直接取り込まない理由を [`docs/third_party_skills.md`](./docs/third_party_skills.md) に整理しています。
 
 現在追っている主な project:
 
