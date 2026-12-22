@@ -161,7 +161,7 @@ Avoid copying:
 
 ### Repository `compositing` Skill
 
-[`compositing` Skill](../../compositing/SKILL.md)
+[`compositing` Skill](https://github.com/rebuildup/design-skills/blob/main/skills/compositing/SKILL.md)
 
 Observe:
 

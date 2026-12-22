@@ -10,8 +10,10 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: publish-release
-  cancel-in-progress: false
+  group: publish-release-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
 
 jobs:
   metadata:

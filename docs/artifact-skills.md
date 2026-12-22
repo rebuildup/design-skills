@@ -28,7 +28,7 @@ file format や実装 tool をそのまま design domain としない。
 - direct reference URLs
 - delivered-artifact verification
 
-候補Issueからの作成には `skills/skill-authoring` と `templates/minimal-skill/SKILL.md` を使う。
+候補Issueからの作成には `skills/skill-authoring` と `docs/minimal-skill.md` を使う。
 使用結果から必要になったreferences / evals / scriptsだけを後から追加する。
 
 ## Domain vs output format

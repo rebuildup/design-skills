@@ -40,8 +40,8 @@
 | **Pair 1 (`first-write` 交絡除去)** | A = `#209` 候補 `first-write` / B = `v0.6.0` | **#209 候補** | **#209 候補** | **#209 候補** | **#209 候補** | **#209 候補** |
 | **Pair 2 (`final` 位置反転)** | A = `v0.6.0` / B = `#209` 候補 `final` | **#209 候補** | **#209 候補** | **#209 候補** | `tie` | **#209 候補** |
 
-- **Pair 1 (`first-write`、自己描画・自己修正前)**: [reviews/blind-pair-firstwrite.json](design-discipline-candidate-validation/reviews/blind-pair-firstwrite.json) — 4 軸すべて + 総合で `#209` 候補が勝利。特に 4 ステップの統合ターミナル実例化、ベンチマークの比例スケール + 範囲表現 + 未記載メモリ値の誠実な区別、および紙面調・セクションリズムによる非テンプレ構成が高く評価された。
-- **Pair 2 (`final`、位置反転)**: [reviews/blind-pair-final.json](design-discipline-candidate-validation/reviews/blind-pair-final.json) — 意味再構成・媒体選択・空間構成・総合のすべてで `#209` 候補が勝利。一方、`visual_craft_and_defects` は `tie`（`#209` 候補のデスクトップ Hero 見出しで自己修正後に句点 `。` の単独行折り返しが発生し、`v0.6.0` 側ではベンチマーク棒グラフの比率崩れとモバイル `か。` 孤立が発生）。
+- **Pair 1 (`first-write`、自己描画・自己修正前)**: [reviews/blind_pair_firstwrite.json](design-discipline-candidate-validation/reviews/blind_pair_firstwrite.json) — 4 軸すべて + 総合で `#209` 候補が勝利。特に 4 ステップの統合ターミナル実例化、ベンチマークの比例スケール + 範囲表現 + 未記載メモリ値の誠実な区別、および紙面調・セクションリズムによる非テンプレ構成が高く評価された。
+- **Pair 2 (`final`、位置反転)**: [reviews/blind_pair_final.json](design-discipline-candidate-validation/reviews/blind_pair_final.json) — 意味再構成・媒体選択・空間構成・総合のすべてで `#209` 候補が勝利。一方、`visual_craft_and_defects` は `tie`（`#209` 候補のデスクトップ Hero 見出しで自己修正後に句点 `。` の単独行折り返しが発生し、`v0.6.0` 側ではベンチマーク棒グラフの比率崩れとモバイル `か。` 孤立が発生）。
 
 ---
 
@@ -63,5 +63,5 @@
   - `design-discipline-candidate-validation/renders/CV-v070cand-EarlyRoute-first-write/`
   - `design-discipline-candidate-validation/renders/CV-v070cand-EarlyRoute/`
 - 独立盲検レビュー JSON:
-  - [reviews/blind-pair-firstwrite.json](design-discipline-candidate-validation/reviews/blind-pair-firstwrite.json)
-  - [reviews/blind-pair-final.json](design-discipline-candidate-validation/reviews/blind-pair-final.json)
+  - [reviews/blind_pair_firstwrite.json](design-discipline-candidate-validation/reviews/blind_pair_firstwrite.json)
+  - [reviews/blind_pair_final.json](design-discipline-candidate-validation/reviews/blind_pair_final.json)

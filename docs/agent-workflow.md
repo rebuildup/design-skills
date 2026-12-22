@@ -24,7 +24,7 @@
 | durable branch identity | `<issue-number>` (Issue 番号のみ) |
 | review / integration | Pull Requests |
 | PR metadata (linkage / reviewer / label / target release) | Pull Request 自体 |
-| required release-source verification | `.github/workflows/release-source-check.yml` |
+| required release-source verification | `.github/workflows/release_source_check.yml` |
 
 ## 3. Sprint cadence
 
@@ -95,7 +95,7 @@ intermediate predecessor branch merge だけでは Issue を Done にしない (
   2. PR body の `Target Release:` フィールドが `head` branch 名と一致する
 - stacked ticket PR (`base == <other-ticket-branch>`) には release-source check は適用されない (immediate predecessor merge を許可)
 
-`release-source-check` workflow は `.github/workflows/release-source-check.yml` にあり、stacked ticket PR には作用せず release PR にのみ作用する。
+`release-source-check` workflow は `.github/workflows/release_source_check.yml` にあり、stacked ticket PR には作用せず release PR にのみ作用する。
 
 ## 6. Quality gate
 
@@ -107,7 +107,7 @@ content repository の quality gate は次で構成する:
 4. **markdown 構造** — frontmatter / list / heading / code fence の整合
 5. **link 整合性** — repository 内 link の妥当性
 6. **progressive disclosure** — Skill 本文が過剰に長くなく、必要時にだけ reference を読む構造
-7. **release-source check** — main への PR が release-* head + target release 一致 (`.github/workflows/release-source-check.yml`)
+7. **release-source check** — main への PR が release-* head + target release 一致 (`.github/workflows/release_source_check.yml`)
 
 PR review ではこの gate を満たしているかを reviewer が確認する。
 

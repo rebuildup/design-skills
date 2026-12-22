@@ -62,7 +62,6 @@ function formatDate(iso) {
 }
 
 function segmentBar(parts) {
-  const total = parts.reduce((sum, p) => sum + p.value, 0) || 1;
   const segs = parts.filter((p) => p.value > 0).map((p) => `<span class="${p.cls}" style="flex:${p.value} 1 0" title="${p.label}: ${p.value}"></span>`).join("");
   const legend = parts.map((p) => `<span><i class="${p.cls}"></i>${p.label} ${p.value}</span>`).join("");
   return `<div class="segbar" aria-hidden="true">${segs}</div><div class="legend">${legend}</div>`;

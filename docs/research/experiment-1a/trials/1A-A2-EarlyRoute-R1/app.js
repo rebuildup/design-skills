@@ -62,7 +62,7 @@
         if (navigator.clipboard && navigator.clipboard.writeText) {
           await navigator.clipboard.writeText(text);
         }
-      } catch (_) {
+      } catch {
         /* Fallback: still show visual feedback in restricted environments */
       }
       copyBtn.classList.add("is-copied");

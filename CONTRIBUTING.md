@@ -53,7 +53,7 @@ skills/<skill-name>/
 
 scripts / evals / assets は必要性が確認できてから追加します。
 
-雛形は [`templates/minimal-skill/SKILL.md`](./templates/minimal-skill/SKILL.md) を使用できます。
+雛形は [`docs/minimal-skill.md`](./docs/minimal-skill.md) を使用できます。
 
 候補Issueからの調査・Skill化には `skills/skill-authoring` を使用します。
 
