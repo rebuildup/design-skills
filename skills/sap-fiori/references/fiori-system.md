@@ -72,7 +72,7 @@ version number・token value・control API を暗記して複製するために�
 
 ## Tables / responsive capability
 
-- [Table Overview](https://www.sap.com/design-system/fiori-design-web/v1-145/foundations/best-practices/ui-elements/tables/table-overview)
+- [Table Overview](https://www.sap.com/design-system/fiori-design-web/v1-148/foundations/best-practices/ui-elements/tables/table-overview)
   - Observe: fully responsive table と desktop-centric grid/analytical/tree table の capability difference、mobile alternative の考え方。
   - Useful for: same business task を desktop / tablet / phone でどう提供するか決めるとき。
   - Avoid copying: desktop-centric table を phone に縮小して唯一の task path にすること。
