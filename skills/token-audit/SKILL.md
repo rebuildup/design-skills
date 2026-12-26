@@ -184,7 +184,7 @@ migration 前後で screenshot を比較できるなら比較する。
 
 必要なら以下だけ簡潔に報告する。
 
-- detected token architecture
+- detected token architecture（source抽出時は各項目を confirmed / inferred / unknown に分類し、file:line・selector・mode等の根拠と確認範囲を添える。宣言・alias・適用値・role推定を混同しない。computed style未確認はunknown。数値一致だけでsemantic roleを統合しない）
 - major drift / semantic conflicts
 - tokens added / renamed / removed
 - intentional hardcoded exceptions

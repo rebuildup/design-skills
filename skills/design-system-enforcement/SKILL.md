@@ -50,6 +50,8 @@ shared component の contract に重大な product intent / brand の衝突が�
 
 「新規 primitive を増やす」よりも既存 API で表現できるかを先に見る。variant が肥大化するなら本当に同一 component の責務か見直す。
 
+交換形式はprojectが既に採用しているか明示的な交換要求がある場合のみ扱う。既存正本から導出し、欠落・変換損失を報告する。未採用のvendor形式やサービスを新設・参照・利用しない。
+
 ## 4. Implement checks at proportional cost
 
 1. 既存 linter / compiler / tests と tool availability を確認。adapter は repository に合わせて選択し、外部ツールを暗黙に導入しない
